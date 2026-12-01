@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+models/
+*.onnx
+*.bin
+*.part
+*.pdf
+*.txt
+audiobooks/
+.venv/
