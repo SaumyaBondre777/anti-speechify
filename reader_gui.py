@@ -56,6 +56,16 @@ class ReaderApp(tk.Tk):
         self.speed_label = ttk.Label(speed_row, text="1.00x", width=6)
         self.speed_label.pack(side="left")
 
+        vol_row = ttk.Frame(self, padding=10)
+        vol_row.pack(fill="x")
+        ttk.Label(vol_row, text="Volume").pack(side="left")
+        self.volume_var = tk.DoubleVar(value=1.0)
+        self.volume = ttk.Scale(vol_row, from_=0.0, to=2.0,
+                                variable=self.volume_var, command=self._volume_moved)
+        self.volume.pack(side="left", fill="x", expand=True, padx=10)
+        self.volume_label = ttk.Label(vol_row, text="1.00x", width=6)
+        self.volume_label.pack(side="left")
+
         body = ttk.Frame(self, padding=(10, 0))
         body.pack(fill="both", expand=True)
         scroll = ttk.Scrollbar(body, orient="vertical")
@@ -99,6 +109,13 @@ class ReaderApp(tk.Tk):
         rate = round(self.speed_var.get(), 2)
         self._do(lambda r: r.set_rate(rate))
 
+    def _volume_moved(self, _value=None):
+        self.volume_label.config(text=f"{self.volume_var.get():.2f}x")
+
+    def _volume_released(self, _event=None):
+        volume = round(self.volume_var.get(), 2)
+        self._do(lambda r: r.set_volume(volume))
+
     def _on_double_click(self, _event=None):
         sel = self.listbox.curselection()
         if sel and self.reader:
@@ -124,7 +141,8 @@ class ReaderApp(tk.Tk):
         self.status.config(text="Loading voice model...")
         self.update_idletasks()
         try:
-            self.reader = StreamingReader(text, speed=round(self.speed_var.get(), 2))
+            self.reader = StreamingReader(text, speed=round(self.speed_var.get(), 2),
+                              volume=round(self.volume_var.get(), 2))
         except SpeechError as e:
             messagebox.showerror("Error", str(e))
             return

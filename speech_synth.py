@@ -229,7 +229,7 @@ class StreamingReader:
 
     def __init__(self, source, model_name=MODEL_NAME, model_dir=None, speed=1.0,
                      max_chunk_chars=400, lookahead=3, voice=None, output_factory=None,
-                     noise_scale=0.667, noise_w_scale=0.8):
+                     noise_scale=0.667, noise_w_scale=0.8, volume=1.0):
         text = "\n".join(source) if isinstance(source, (list, tuple)) else source
         if not isinstance(text, str):
             raise SpeechError("source must be a string or a list of strings.")
@@ -241,6 +241,7 @@ class StreamingReader:
         self.lookahead = lookahead
         self.noise_scale = noise_scale      # voice variation: higher sounds more expressive
         self.noise_w_scale = noise_w_scale  # timing variation: higher sounds less rigid
+        self.volume = volume              # output volume: 0.0 to 2.0
         self._check_rate(speed)
         self._rate = float(speed)
         self._length_scale = 1.0 / self._rate
@@ -338,6 +339,16 @@ class StreamingReader:
             self._pos_gen += 1
             self._cond.notify_all()
 
+    def set_volume(self, volume):
+        """Change volume. Chunks already synthesized are rebuilt at the new volume."""
+        with self._cond:
+            self.volume = volume
+            self._cfg_gen += 1
+            self._cache.clear()
+            self._offset = 0
+            self._pos_gen += 1
+            self._cond.notify_all()
+
     def status(self):
         with self._cond:
             total = len(self.chunks)
@@ -392,7 +403,8 @@ class StreamingReader:
             if SynthesisConfig:
                 cfg = SynthesisConfig(length_scale=length_scale,
                                       noise_scale=self.noise_scale,
-                                      noise_w_scale=self.noise_w_scale)
+                                      noise_w_scale=self.noise_w_scale,
+                                      volume=self.volume)
             raw = b"".join(c.audio_int16_bytes for c in self.voice.synthesize(text, syn_config=cfg))
             return _shape_edges(raw, self.sample_rate)
 
