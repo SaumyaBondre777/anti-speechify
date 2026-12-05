@@ -24,48 +24,45 @@
 
 ## Tasks
 
-### Task 1: Scaffold the app
-- [ ] Create `web/` Vite React (JSX) project: `package.json`, `vite.config.js`, `index.html`, `src/main.jsx`.
-- [ ] Add deps: `react`, `react-dom`, `kokoro-js`, `pdfjs-dist`; dev: `vite`, `@vitejs/plugin-react`.
-- [ ] `npm install` succeeds.
+### Task 1: Scaffold the app ✅
+- [x] Vite React (JSX) project: `package.json`, `vite.config.js`, `index.html`, `src/main.jsx`.
+- [x] Deps: `react`, `react-dom`, `kokoro-js`, `pdfjs-dist`; dev: `vite`, `@vitejs/plugin-react`.
+- [x] `npm install` succeeds.
 
-### Task 2: Text utilities (pure, tested)
-- [ ] `src/lib/text.js`: `splitChunks(text, maxChars)`, `cleanLines(lines)`, `isPageNumber(line)`.
-- [ ] `src/lib/text.test.mjs`: node:test checks for chunking + page-number/header removal.
-- [ ] `node --test` passes.
+### Task 2: Text utilities (pure, tested) ✅
+- [x] `src/lib/text.js`: `splitChunks`, `cleanPages`, `isPageNumber`.
+- [x] `src/lib/text.test.mjs`: node:test checks.
+- [x] `node --test` passes (6/6).
 
-### Task 3: PDF extraction
-- [ ] `src/lib/pdf.js`: `extractBook(file)` → `{ title, pages:[{lines:[{text,y,height}]}], numPages }` using `pdfjs-dist`.
-- [ ] Group text items into lines by y; expose y + page height for margin detection.
-- [ ] Throw a clear error when a PDF has no text layer.
+### Task 3: PDF extraction ✅
+- [x] `src/lib/pdf.js`: `extractBook(file)` via `pdfjs-dist`; groups items into lines.
+- [x] Clear error when a PDF has no text layer.
 
-### Task 4: TTS worker
-- [ ] `src/lib/tts.worker.js`: loads `KokoroTTS` (WebGPU fp32, WASM q8 fallback), handles `init` + `synthesize` messages, posts back `Float32Array` + sample rate (transferred).
-- [ ] `src/lib/tts.js`: main-thread client with `init()`, `synthesize(id, text, speed)`, `onAudio`, `onError`.
+### Task 4: TTS worker ✅
+- [x] `src/lib/tts.worker.js`: loads `KokoroTTS` (WebGPU fp32 → WASM q8 fallback), transfers audio back.
+- [x] `src/lib/tts.js`: main-thread client (`init`, `synthesize`, status/progress/error).
 
-### Task 5: Player + synthesis orchestrator
-- [ ] `src/lib/player.js`: sequential Web Audio player — `play/pause/stop/seek/next/prev/setRate/setVolume`, lookahead synthesis cache.
-- [ ] Emits state: current chunk, playing, paused, rate, volume.
-- [ ] Guard against overlapping audio when switching books.
+### Task 5: Player + synthesis orchestrator ✅
+- [x] `src/lib/player.js`: sequential Web Audio player + lookahead cache; play/pause/stop/seek/prev/next/rate/volume/voice.
+- [x] Guards against overlapping audio (generation token).
 
-### Task 6: Storage
-- [ ] `src/lib/storage.js`: IndexedDB helpers `saveBook`, `listBooks`, `getBook`, `deleteBook`, `saveProgress`, `getProgress`.
+### Task 6: Storage ✅
+- [x] `src/lib/storage.js`: IndexedDB `saveBook/listBooks/getBook/deleteBook/saveProgress`.
 
-### Task 7: UI
-- [ ] `src/App.jsx`: library view + reader view.
-- [ ] `src/components/Uploader.jsx`: drag/drop + file picker; shows extraction/synthesis progress.
-- [ ] `src/components/Library.jsx`: list books, open, delete.
-- [ ] `src/components/Player.jsx`: play/pause/prev/next, seek, speed, volume, status.
-- [ ] `src/components/Reader.jsx`: chunk list, click to jump, highlights current.
-- [ ] `src/styles.css`: Spotify-like dark player bar layout.
+### Task 7: UI ✅
+- [x] `App.jsx`: library + reader views.
+- [x] `components/Uploader.jsx`, `Library.jsx`, `Reader.jsx`.
+- [x] `styles.css`: dark Spotify-style layout with fixed player bar.
 
-### Task 8: Persist + resume
-- [ ] Save position on pause/seek/unload; restore on open.
+### Task 8: Persist + resume ✅
+- [x] Position saved per chunk; restored on open.
 
-### Task 9: Verify + commit
-- [ ] `npm run build` passes.
-- [ ] `node --test` passes.
-- [ ] Commit.
+### Task 9: Verify + commit ✅
+- [x] `npm run build` passes.
+- [x] `node --test` passes.
+- [x] Committed.
 
-## Done log
-- (see ../done.md for repo-level log)
+## Deferred (not in MVP)
+- OCR for scanned PDFs (Tesseract.js).
+- Virtualized chunk list for very large books.
+- Exporting audio to files.
