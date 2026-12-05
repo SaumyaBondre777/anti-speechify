@@ -17,3 +17,7 @@
 - Dark Spotify-style player UI (upload, library, reader, player bar)
 - `npm run build` passes; 6/6 text tests pass
 - Deferred: OCR, list virtualization, audio export
+
+## Cleanup
+- Removed the Python desktop app (`pdf_extractor.py`, `speech_synth.py`, `reader_gui.py`, `requirements.txt`)
+- Root README now points to `web/`

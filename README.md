@@ -1,20 +1,22 @@
-# Audiobook Reader
+# Anti-Speechify
 
-Offline text-to-speech for books. Extracts text from PDFs and reads it aloud
-with a streaming engine (Kokoro or Piper), with pause, seek, and speed control.
+A free, serverless web app that turns any text-based PDF into an audiobook with
+realistic narration — then lets you listen with a Spotify-style player. The voice
+model (Kokoro-82M) runs entirely in your browser. No accounts, no server, no cost.
 
-## Setup
+## Run
 
-    pip install -r requirements.txt
+```bash
+cd web
+npm install
+npm run dev
+```
 
-## Usage
+See [`web/README.md`](web/README.md) for details.
 
-    python pdf_extractor.py mybook.pdf    # creates mybook.txt
-    python reader_gui.py                  # open the GUI and load mybook.txt
+## Repo layout
 
-Models download automatically into `models/` on first run.
-
-## Tests
-
-    python pdf_extractor.py
-    python speech_synth.py
+- `web/` — the web app (Vite + React + JSX, `kokoro-js`, `pdfjs-dist`).
+- `web/DESIGN.md` — architecture and scope.
+- `web/plan.md` — implementation plan and status.
+- `done.md` — change log.
